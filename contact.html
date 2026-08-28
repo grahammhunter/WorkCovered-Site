@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a working session — Work Covered</title>
+  <meta name="description" content="Bring one customer journey or administrative bottleneck to a working session with Work Covered. A practical conversation, no preparation needed, no obligation.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://workcovered.com/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Work Covered">
+  <meta property="og:title" content="Book a working session — Work Covered">
+  <meta property="og:description" content="A practical conversation about one customer journey or administrative bottleneck.">
+  <meta property="og:url" content="https://workcovered.com/contact.html">
+  <meta property="og:image" content="https://workcovered.com/assets/media/og.jpg">
+  <meta name="theme-color" content="#15181C">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Work Covered — home"><img src="assets/brand/work-covered-logo-dark.svg" alt="Work Covered" width="240" height="40"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="index.html#what-changes">What changes</a>
+      <a href="index.html#offer">One offer</a>
+      <a href="index.html#demonstrations">Demonstrations</a>
+      <a href="index.html#how-we-work">How we work</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a class="btn btn--primary btn--small" href="#enquiry-form">Book a working session</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Contact · working sessions</p>
+      <h1>Bring one real workflow. We will start there.</h1>
+      <p class="lede">A working session is a practical conversation about one customer journey or administrative bottleneck — what happens now, what should happen, and what it would take. No preparation is needed and there is no obligation.</p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="notice" style="margin-bottom:2rem">
+          <strong>Preview build — this form is not yet connected.</strong>
+          <span>The booking link and enquiry endpoint are connected before launch. Until then, nothing entered here is sent or stored anywhere.</span>
+        </div>
+
+        <!--
+          DEVELOPER NOTE — enquiry form wiring (GoHighLevel)
+          This form is a preview and posts nowhere. To connect it:
+            1. Either replace this <form> with the GHL form embed, or keep this markup and point it at the
+               GHL inbound webhook / form endpoint (fields: name, business, email, phone, sector, message).
+            2. Remove the "Preview build" notice above and the "Not yet connected" status block below.
+            3. Delete the "Contact form (preview: not connected)" section at the end of assets/js/site.js,
+               or replace it with the real submit handler (show a genuine success state and a genuine error state).
+            4. Add spam protection (honeypot or the GHL-side captcha) and test a real submission end to end.
+        -->
+        <form class="form" id="enquiry-form" novalidate data-integration="ghl-pending">
+          <div class="row">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-business">Business</label>
+              <input id="f-business" name="business" type="text" autocomplete="organization">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone <span class="hint">(optional)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-sector">What kind of business is it?</label>
+            <select id="f-sector" name="sector">
+              <option value="">Choose one</option>
+              <option>Trades or field service</option>
+              <option>Professional services</option>
+              <option>Appointment-led practice</option>
+              <option>Another owner-led service business</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-message">The one journey or bottleneck you would like to talk about</label>
+            <textarea id="f-message" name="message" rows="6" placeholder="For example: we miss calls between jobs; every booking gets typed into the diary twice; our website looks nothing like the work we do."></textarea>
+            <span class="hint">One is enough. We will start there.</span>
+          </div>
+          <div>
+            <button class="btn btn--primary" type="submit">Request a working session</button>
+          </div>
+          <div class="form__status" id="form-status" tabindex="-1" aria-live="polite">
+            <strong>Not yet connected.</strong>
+            <span>This preview does not send anything. A real booking route is part of the launch checklist.</span>
+          </div>
+        </form>
+      </div>
+
+      <aside class="contact-aside">
+        <div class="card">
+          <h3>What a working session is</h3>
+          <ul>
+            <li>A practical conversation, by phone or video, about one real journey or task.</li>
+            <li>What happens now, what should happen, and what it would take.</li>
+            <li>No preparation needed. No obligation.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What to bring</h3>
+          <p>One journey you would like handled better, or one job that gets typed twice. If you already have a website, we will look at it together.</p>
+        </div>
+        <div class="card">
+          <h3>Direct contact</h3>
+          <p>A verified email address and telephone number for Work Covered will be published here once the company’s registration is complete.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html" aria-label="Work Covered — home"><img src="assets/brand/work-covered-logo-dark.svg" alt="Work Covered" width="208" height="35"></a>
+      <p>Premium websites, AI assistance and automation for owner-led UK service businesses. A senior, hands-on design and business-systems partner.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="index.html#what-changes">What changes</a></li>
+        <li><a href="index.html#offer">One joined-up offer</a></li>
+        <li><a href="index.html#demonstrations">Demonstration Lab</a></li>
+        <li><a href="index.html#enquiry">Interactive demonstration</a></li>
+        <li><a href="index.html#how-we-work">How Work Covered works</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="contact.html">Contact and working sessions</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>© 2026 Work Covered. All rights reserved.</span>
+      <span class="legal__entity">Work Covered.</span>
+      <span>Demonstrations on this site are fictional or concept builds and do not represent client work.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Preview build: keep the whole site out of search until launch approval.
+User-agent: *
+Disallow: /
