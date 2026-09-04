@@ -24,7 +24,7 @@
   <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="stylesheet" href="assets/css/site.css?v=20260904a">
+  <link rel="stylesheet" href="assets/css/site.css?v=20260904b">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,8 +50,7 @@
       <a href="#journey">What we handle</a>
       <a href="#demonstrations">See it working</a>
       <a href="#service">The service</a>
-      <a href="#owner">Owner’s view</a>
-      <a href="#engagement">How it works</a>
+      <a href="#working-session">How it works</a>
       <a class="btn btn--primary btn--small" href="contact.html">Book a working session</a>
     </nav>
   </div>
@@ -61,357 +60,167 @@
 
   <!-- ============================ HERO ============================ -->
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <p class="eyebrow">From first contact to finished work.</p>
-        <h1 id="hero-title"><span>You do what you do best.</span><span>We keep every customer journey moving.</span></h1>
-        <p class="lede">Work Covered answers, books, follows up and records the outcome — while your team gets on with the work.</p>
+    <div class="wrap hero__band">
+      <div class="hero__title">
+        <p class="hero__eyebrow">From first contact to finished work.</p>
+        <h1 id="hero-title"><span>You do what you do best.</span> <span class="hero__accent">We keep every customer journey moving.</span></h1>
+      </div>
+      <div class="hero__aside">
+        <p>Work Covered answers, books, follows up and records the outcome — while your team gets on with the work.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#demonstrations">See Work Covered in action</a>
-          <a class="btn btn--secondary" href="contact.html">Book a working session</a>
+          <a class="btn btn--ghost" href="contact.html">Book a working session</a>
         </div>
-      </div>
-
-      <p class="visually-hidden" id="stage-description">Animated sequence. On the left, a dentist, a mechanic, a plumber and an electrician each concentrate on their work. On the right, Work Covered answers the enquiry that arrives during each job, captures one or two details, completes the agreed action and records the outcome. The sequence ends with the owner’s record of everything that was handled and the line: Your customers answered. Your work covered.</p>
-
-      <div class="stage" id="stage" data-mode="idle" aria-describedby="stage-description">
-        <div class="stage__inner" aria-hidden="true">
-          <figure class="stage__work">
-            <img class="stage__poster" id="stage-poster" src="assets/media/hero/dental-poster-1280.jpg" srcset="assets/media/hero/dental-poster-640.jpg 640w, assets/media/hero/dental-poster-1280.jpg 1280w" sizes="(max-width: 860px) 100vw, 58vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
-            <img class="stage__still" data-slot="a" alt="" width="1280" height="720" decoding="async">
-            <img class="stage__still" data-slot="b" alt="" width="1280" height="720" decoding="async">
-            <video class="stage__video" data-slot="a" muted playsinline preload="none" width="1280" height="720" tabindex="-1"></video>
-            <video class="stage__video" data-slot="b" muted playsinline preload="none" width="1280" height="720" tabindex="-1"></video>
-            <figcaption class="stage__label"><span class="stage__kicker">The work</span><span id="stage-scene">Dental practice</span></figcaption>
-            <div class="stage__final" id="stage-final"><p>Your customers answered.<br>Your work covered.</p></div>
-          </figure>
-
-          <div class="stage__link"><i></i></div>
-
-          <div class="ops">
-            <div class="ops__head">
-              <span class="ops__brand">Work Covered</span>
-              <span class="ops__status" id="ops-status" data-state="open"><i></i><span>Line open</span></span>
-            </div>
-            <div class="ops__body" id="ops-body">
-              <div class="ops__call" id="ops-call" data-state="idle">
-                <span class="ops__phone"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h3l1.6 4-2 1.2a11 11 0 0 0 6.2 6.2l1.2-2 4 1.6v3a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3.5 5.6a2 2 0 0 1 2-2.1z"/></svg></span>
-                <span class="ops__call-text" id="ops-call-text">Incoming patient call</span>
-                <span class="wave" id="ops-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              </div>
-              <ol class="ops__trail trail" id="ops-trail"></ol>
-            </div>
-            <div class="ops__owner" id="ops-owner" hidden>
-              <p class="ops__owner-title">Owner’s view · today</p>
-              <ol class="ops__records trail" id="ops-records"></ol>
-            </div>
-            <div class="ops__foot"><span>Rendered sequence · illustrative details</span></div>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="hero__foot">
-        <button class="media-toggle" type="button" id="stage-toggle" aria-pressed="false" hidden>Pause sequence</button>
-        <span class="ai-label">Film: AI-generated imagery</span>
       </div>
     </div>
+
+    <p class="visually-hidden" id="ring-description">A revolving sequence of five businesses. A solo cleaner, a plumber, an electrician, a garage and a dental practice each concentrate on their work while Work Covered answers the enquiry arriving at that moment, captures the details, completes the agreed action and confirms the outcome. It ends with the five outcomes together and the line: Your customers answered. Your work covered.</p>
+
+    <div class="wrap hero__stage">
+      <div class="ring" id="ring" data-state="idle" aria-describedby="ring-description">
+        <div class="ring__scene" id="ring-scene" aria-hidden="true">
+          <figure class="panel" data-i="0" data-pos="0">
+            <img class="panel__poster" src="assets/media/hero/cleaning-poster-1280.jpg" srcset="assets/media/hero/cleaning-poster-640.jpg 640w, assets/media/hero/cleaning-poster-1280.jpg 1280w" sizes="(max-width: 720px) 80vw, 620px" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+            <video class="panel__video" muted playsinline preload="none" width="1280" height="720" tabindex="-1"></video>
+            <figcaption><span>Solo cleaning business</span></figcaption>
+          </figure>
+          <figure class="panel" data-i="1" data-pos="1">
+            <img class="panel__poster" src="assets/media/hero/plumbing-poster-1280.jpg" srcset="assets/media/hero/plumbing-poster-640.jpg 640w, assets/media/hero/plumbing-poster-1280.jpg 1280w" sizes="(max-width: 720px) 80vw, 620px" width="1280" height="720" alt="" loading="lazy" decoding="async">
+            <video class="panel__video" muted playsinline preload="none" width="1280" height="720" tabindex="-1"></video>
+            <figcaption><span>Plumber, after hours</span></figcaption>
+          </figure>
+          <figure class="panel" data-i="2" data-pos="2">
+            <img class="panel__poster" src="assets/media/hero/electrical-poster-1280.jpg" srcset="assets/media/hero/electrical-poster-640.jpg 640w, assets/media/hero/electrical-poster-1280.jpg 1280w" sizes="(max-width: 720px) 80vw, 620px" width="1280" height="720" alt="" loading="lazy" decoding="async">
+            <video class="panel__video" muted playsinline preload="none" width="1280" height="720" tabindex="-1"></video>
+            <figcaption><span>Electrical contractor</span></figcaption>
+          </figure>
+          <figure class="panel" data-i="3" data-pos="-2">
+            <img class="panel__poster" src="assets/media/hero/garage-poster-1280.jpg" srcset="assets/media/hero/garage-poster-640.jpg 640w, assets/media/hero/garage-poster-1280.jpg 1280w" sizes="(max-width: 720px) 80vw, 620px" width="1280" height="720" alt="" loading="lazy" decoding="async">
+            <video class="panel__video" muted playsinline preload="none" width="1280" height="720" tabindex="-1"></video>
+            <figcaption><span>Independent garage</span></figcaption>
+          </figure>
+          <figure class="panel" data-i="4" data-pos="-1">
+            <img class="panel__poster" src="assets/media/hero/dental-poster-1280.jpg" srcset="assets/media/hero/dental-poster-640.jpg 640w, assets/media/hero/dental-poster-1280.jpg 1280w" sizes="(max-width: 720px) 80vw, 620px" width="1280" height="720" alt="" loading="lazy" decoding="async">
+            <video class="panel__video" muted playsinline preload="none" width="1280" height="720" tabindex="-1"></video>
+            <figcaption><span>Dental practice</span></figcaption>
+          </figure>
+          <div class="ring__final" id="ring-final"><p>Your customers answered.<br>Your work covered.</p></div>
+        </div>
+        <div class="ring__controls">
+          <button class="ring__btn" type="button" id="ring-prev" aria-label="Previous business"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ol class="ring__dots" id="ring-dots" aria-hidden="true"><li class="is-active"></li><li></li><li></li><li></li><li></li></ol>
+          <button class="ring__btn" type="button" id="ring-next" aria-label="Next business"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="ring__play" type="button" id="ring-toggle" aria-pressed="false">Pause</button>
+          <span class="visually-hidden" id="ring-live" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="signal" aria-hidden="true"><i></i></div>
+
+      <div class="flow" id="flow" aria-hidden="true"></div>
+    </div>
+    <p class="hero__note"><span class="ai-label">Film: AI-generated imagery</span></p>
   </section>
 
-  <!-- ============================ THE PROBLEM ============================ -->
+  <!-- ============================ THE WAIT ============================ -->
   <section class="chapter" id="problem" aria-labelledby="problem-title">
-    <div class="wrap problem">
-      <div class="problem__statement">
-        <p class="eyebrow">The telephone does not wait until you are free</p>
-        <h2 id="problem-title">Your customers should not have to wait for the work to stop.</h2>
-        <p>In a skilled business the best people are usually busy doing the thing customers pay for. That is exactly when the next customer calls. The enquiry is real, the intent is high, and nobody has a free hand.</p>
-        <p>What follows is familiar: a number on a scrap of paper, a message that says “call me back”, a booking that lives in somebody’s memory until it doesn’t. Nothing dramatic happens. Work just leaks out of the day.</p>
+    <div class="wrap split">
+      <h2 id="problem-title">Your customers should not have to wait for the work to stop.</h2>
+      <div class="split__text">
+        <p>In a skilled business the best people are busy doing the thing customers pay for. That is exactly when the next customer calls, and nobody has a free hand.</p>
+        <p>What follows is familiar. A number on a scrap of paper. A message that says “call me back”. The same details typed into three places. An owner who cannot see what came in, or what happened next. Nothing dramatic. Work just leaks out of the day.</p>
       </div>
-      <ol class="moments" aria-label="Moments where customer contact goes missing">
-        <li>
-          <span class="moments__time">09:40</span>
-          <div><h3>The call comes in mid-job</h3><p>Both hands are on the work. It goes to voicemail, and most people will not leave one.</p></div>
-        </li>
-        <li>
-          <span class="moments__time">11:15</span>
-          <div><h3>The details end up in three places</h3><p>A pad by the till, a text to the owner, a note on a phone. Somebody will retype them later.</p></div>
-        </li>
-        <li>
-          <span class="moments__time">13:30</span>
-          <div><h3>The customer waits for a callback</h3><p>By the time someone is free, the customer has tried somebody else. Nobody meant it to happen.</p></div>
-        </li>
-        <li>
-          <span class="moments__time">17:50</span>
-          <div><h3>The same information is typed again</h3><p>Into the diary, into the invoice, into a message. Once would have been enough.</p></div>
-        </li>
-        <li>
-          <span class="moments__time">21:00</span>
-          <div><h3>The owner cannot see what came in</h3><p>Or what happened next. The day’s enquiries are scattered across people, devices and memory.</p></div>
-        </li>
-      </ol>
     </div>
   </section>
 
   <!-- ============================ WHAT WORK COVERED HANDLES ============================ -->
-  <section class="chapter theme-dark journey-chapter" id="journey" aria-labelledby="journey-title">
+  <section class="chapter chapter--flush" id="journey" aria-labelledby="journey-title">
     <div class="wrap">
-      <div class="chapter__head chapter__head--split">
-        <div>
-          <p class="eyebrow eyebrow--signal">What Work Covered handles</p>
-          <h2 id="journey-title">Answer. Understand. Act. Record. Report.</h2>
-        </div>
-        <p class="lede">Five things happen to every enquiry, whether it arrives by telephone or through your website. Here is what the customer experiences, what Work Covered does underneath, and what you see at the end.</p>
-      </div>
-
-      <div class="journey" id="journey-track">
-        <ol class="journey__rail" aria-hidden="true">
-          <li data-stage="1"><span class="journey__n">01</span><span>Answer</span></li>
-          <li data-stage="2"><span class="journey__n">02</span><span>Understand</span></li>
-          <li data-stage="3"><span class="journey__n">03</span><span>Act</span></li>
-          <li data-stage="4"><span class="journey__n">04</span><span>Record</span></li>
-          <li data-stage="5"><span class="journey__n">05</span><span>Report</span></li>
-          <i class="journey__line"></i>
-        </ol>
-
-        <div class="journey__stages">
-          <article class="stage-card" data-stage="1">
-            <header><span class="stage-card__n">01</span><h3>Answer</h3></header>
-            <dl class="triplet">
-              <div><dt>The customer experiences</dt><dd>The telephone is answered promptly, in your tone, at any hour you choose. A website enquiry gets a proper reply rather than an auto-responder.</dd></div>
-              <div><dt>Work Covered does</dt><dd>Takes the call or the web enquiry naturally, introduces itself honestly, and opens a record for the conversation from the first sentence.</dd></div>
-              <div><dt>You see</dt><dd>Every contact logged with a time, a channel and a name, including the ones that used to vanish into voicemail.</dd></div>
-            </dl>
-          </article>
-          <article class="stage-card" data-stage="2">
-            <header><span class="stage-card__n">02</span><h3>Understand</h3></header>
-            <dl class="triplet">
-              <div><dt>The customer experiences</dt><dd>The questions a good receptionist would ask: which vehicle, which property, how urgent, when suits. Nothing scripted, nothing they have already said asked twice.</dd></div>
-              <div><dt>Work Covered does</dt><dd>Qualifies the enquiry against the rules you agreed, captures the details once, and works out the correct next step, including when that step is a person.</dd></div>
-              <div><dt>You see</dt><dd>What the customer wanted, in plain words, and why it was routed the way it was.</dd></div>
-            </dl>
-          </article>
-          <article class="stage-card" data-stage="3">
-            <header><span class="stage-card__n">03</span><h3>Act</h3></header>
-            <dl class="triplet">
-              <div><dt>The customer experiences</dt><dd>A real outcome on the spot: an appointment booked, an engineer callback arranged, a vehicle confirmed, a quote visit in the diary.</dd></div>
-              <div><dt>Work Covered does</dt><dd>Performs the agreed business action: checks availability, books to your rules, runs specialist checks such as a DVSA vehicle lookup, arranges callbacks and human handovers.</dd></div>
-              <div><dt>You see</dt><dd>Bookings and actions that follow the capacity and rules you set, and a clear flag on anything held for a decision.</dd></div>
-            </dl>
-          </article>
-          <article class="stage-card" data-stage="4">
-            <header><span class="stage-card__n">04</span><h3>Record</h3></header>
-            <dl class="triplet">
-              <div><dt>The customer experiences</dt><dd>A confirmation that matches what was agreed, and a follow-up when one is due. They are not asked to repeat themselves next time.</dd></div>
-              <div><dt>Work Covered does</dt><dd>Sends confirmations and follow-up messages, and writes every interaction and outcome to the correct customer account, not to a spreadsheet somebody has to reconcile.</dd></div>
-              <div><dt>You see</dt><dd>One record per customer with the whole history attached: calls, bookings, callbacks, messages.</dd></div>
-            </dl>
-          </article>
-          <article class="stage-card" data-stage="5">
-            <header><span class="stage-card__n">05</span><h3>Report</h3></header>
-            <dl class="triplet">
-              <div><dt>The customer experiences</dt><dd>A business that remembers them and follows through. That is all they notice, which is the point.</dd></div>
-              <div><dt>Work Covered does</dt><dd>Keeps a clear owner dashboard current: activity, outcomes, usage against your included allowance, and anything that needs your attention.</dd></div>
-              <div><dt>You see</dt><dd>The day at a glance, without asking anyone. What came in, what was done, what is waiting on you.</dd></div>
-            </dl>
-          </article>
-        </div>
-      </div>
-
-      <p class="journey__boundary"><strong>Where judgement is needed, a person takes over.</strong> Work Covered performs the routine actions you have agreed. Anything unusual, sensitive or valuable is handed to your team with the context already gathered.</p>
+      <h2 id="journey-title" class="h-quiet">What Work Covered handles</h2>
+      <ol class="line">
+        <li><b>Answer</b><span>The call or web enquiry is taken naturally, in your tone, at the hours you choose.</span></li>
+        <li><b>Understand</b><span>The questions a good receptionist would ask, then the right next step, including when that step is a person.</span></li>
+        <li><b>Act</b><span>Bookings to your rules, vehicle and DVSA checks, callbacks and handovers, on the spot.</span></li>
+        <li><b>Record</b><span>Confirmations and follow-ups sent; every interaction written to the right customer account.</span></li>
+        <li><b>Report</b><span>An owner’s view of activity, outcomes, usage and anything that needs you.</span></li>
+      </ol>
+      <p class="boundary">Where judgement is needed, a person takes over. Work Covered performs the routine actions you have agreed and hands anything unusual, sensitive or valuable to your team with the context already gathered.</p>
     </div>
   </section>
 
   <!-- ============================ DEMONSTRATIONS ============================ -->
-  <section class="demos" id="demonstrations" aria-labelledby="demos-title">
-    <div class="wrap demos__head">
-      <div>
-        <p class="eyebrow">See it working</p>
-        <h2 id="demos-title">Three demonstrations you can use today.</h2>
-      </div>
-      <p class="lede">Each is a fictional or representative business built to prove a specific capability. They are working demonstrations, not client case studies. Open them, call them, try them.</p>
+  <section class="reel" id="demonstrations" aria-labelledby="reel-title">
+    <div class="wrap reel__head">
+      <h2 id="reel-title">See it working.</h2>
+      <p>Four working demonstrations. Each is a fictional or representative business built to prove a specific capability. Open them, call them, try them.</p>
     </div>
-
-    <!-- Demonstration 1: New Life Teeth — full-bleed band -->
-    <article class="demo-feature" aria-labelledby="demo-nlt-title">
-      <div class="demo-feature__bg" aria-hidden="true">
-        <img src="assets/demos/newlife-reception-1600.webp" srcset="assets/demos/newlife-reception-900.webp 900w, assets/demos/newlife-reception-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
-      </div>
-      <div class="wrap demo-feature__grid">
-        <div class="demo-feature__copy">
-          <p class="demo__kicker"><span class="badge">Demonstration</span> Dental practice · telephone</p>
-          <h3 id="demo-nlt-title">New Life Teeth</h3>
-          <p>A multi-location implant practice where the first conversation matters. This demonstration shows the telephone side of the service: natural conversation, appointment handling, callbacks and a clean handover to a person.</p>
-          <ul class="proves">
-            <li>Natural telephone conversations in the practice’s tone</li>
-            <li>Appointment handling within the practice’s rules</li>
-            <li>Patient callbacks arranged and recorded</li>
-            <li>Transfer to a human where the case needs one</li>
-            <li>An outbound patient call, not only inbound</li>
-          </ul>
-          <p class="demo__note">Regulated sector. The assistant informs and routes; it never diagnoses or advises.</p>
-          <a class="link-arrow" href="https://newlife.workcovered.com/" target="_blank" rel="noopener">Open the New Life Teeth demonstration</a>
-        </div>
-        <figure class="phone-frame">
-          <img src="assets/demos/newlife-phone.webp" width="780" height="1688" alt="The New Life Teeth demonstration site on a phone: a dark green reception scene with the headline and a button to arrange a consultation." loading="lazy" decoding="async">
-        </figure>
-      </div>
-    </article>
-
-    <!-- Demonstration 2: Riverside — split with outcome trail -->
-    <article class="demo-split" aria-labelledby="demo-rsd-title">
-      <div class="wrap demo-split__grid">
-        <figure class="demo-split__media">
-          <img src="assets/demos/riverside-desktop.webp" srcset="assets/demos/riverside-desktop-900.webp 900w, assets/demos/riverside-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 58vw" width="1600" height="1000" alt="The Riverside Auto Care demonstration site: a workshop scene with the garage’s name and booking options." loading="lazy" decoding="async">
-          <figcaption>riverside.workcovered.com</figcaption>
-        </figure>
-        <div class="demo-split__copy">
-          <p class="demo__kicker"><span class="badge">Demonstration</span> Independent garage · telephone and web</p>
-          <h3 id="demo-rsd-title">Riverside Auto Care</h3>
-          <p>A garage that books services and MOTs by telephone. The caller gives a registration, the vehicle is looked up and read back, and the booking follows the workshop’s real capacity rules. Anything else becomes a callback for the garage team.</p>
-          <ol class="trail trail--static" aria-label="What happens on a Riverside call">
-            <li class="trail__detail">Vehicle registration confirmed</li>
-            <li class="trail__outcome">DVSA record checked</li>
-            <li class="trail__outcome">Service and MOT booked</li>
-            <li class="trail__detail">Booking recorded to the customer account</li>
-          </ol>
-          <p class="demo__note">Proves: service and MOT booking, vehicle confirmation from the DVSA record, a diary that enforces capacity, and a callback path for everything outside the rules.</p>
-          <a class="link-arrow" href="https://riverside.workcovered.com/" target="_blank" rel="noopener">Open the Riverside demonstration</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- Demonstration 3: Cairn & Copper — night band -->
-    <article class="demo-night" aria-labelledby="demo-cc-title">
-      <div class="wrap demo-night__grid">
-        <div class="demo-night__copy">
-          <p class="demo__kicker"><span class="badge">Demonstration</span> Plumbing and heating · after hours</p>
-          <h3 id="demo-cc-title">Cairn &amp; Copper</h3>
-          <p>A plumbing business whose most valuable enquiries arrive after the office has closed. This demonstration handles the after-hours call: is it an emergency, where is it, is the water off, and who needs to be woken up.</p>
-          <ol class="trail trail--static" aria-label="What happens on an after-hours Cairn and Copper call">
-            <li class="trail__detail">Location and urgency confirmed</li>
-            <li class="trail__outcome">Emergency leak qualified</li>
-            <li class="trail__outcome">Engineer callback requested</li>
-            <li class="trail__detail">Card authorisation journey simulated</li>
-          </ol>
-          <p class="demo__note">Proves: emergency qualification against agreed rules, engineer routing, and a simulated card-authorisation step for call-out charges. No payment is taken.</p>
-          <a class="link-arrow" href="https://ccplumbers.workcovered.com/" target="_blank" rel="noopener">Open the Cairn &amp; Copper demonstration</a>
-        </div>
-        <figure class="demo-night__media">
-          <img src="assets/demos/cairncopper-work-1600.webp" srcset="assets/demos/cairncopper-work-900.webp 900w, assets/demos/cairncopper-work-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 46vw" width="1600" height="1073" alt="A Cairn and Copper engineer working on a boiler in a customer’s kitchen." loading="lazy" decoding="async">
-        </figure>
-      </div>
-    </article>
-
-    <div class="wrap">
-      <p class="demos__foot">All three are demonstrations of representative workflows. No client relationship or commercial result is implied. A fourth, <a href="https://northstar.workcovered.com/" target="_blank" rel="noopener">North Star Cleaning</a>, shows a guided web quote journey for a domestic cleaning business.</p>
+    <div class="wrap reel__grid">
+      <a class="reel__item reel__item--wide" href="https://northstar.workcovered.com/" target="_blank" rel="noopener">
+        <img src="assets/demos/northstar-desktop.webp" srcset="assets/demos/northstar-desktop-900.webp 900w, assets/demos/northstar-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" alt="The North Star Cleaning demonstration site." loading="lazy" decoding="async">
+        <span class="reel__cap"><b>North Star Cleaning</b><span>A solo cleaning business. Proves a guided website quote journey, availability, and a web assistant that hands over to a person.</span></span>
+      </a>
+      <a class="reel__item" href="https://ccplumbers.workcovered.com/" target="_blank" rel="noopener">
+        <img src="assets/demos/cairncopper-desktop.webp" srcset="assets/demos/cairncopper-desktop-900.webp 900w, assets/demos/cairncopper-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 40vw" width="1600" height="1000" alt="The Cairn and Copper plumbing demonstration site." loading="lazy" decoding="async">
+        <span class="reel__cap"><b>Cairn &amp; Copper</b><span>Plumbing and heating, after hours. Proves emergency qualification, engineer routing and a simulated card-authorisation step.</span></span>
+      </a>
+      <a class="reel__item" href="https://riverside.workcovered.com/" target="_blank" rel="noopener">
+        <img src="assets/demos/riverside-desktop.webp" srcset="assets/demos/riverside-desktop-900.webp 900w, assets/demos/riverside-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 40vw" width="1600" height="1000" alt="The Riverside Auto Care demonstration site." loading="lazy" decoding="async">
+        <span class="reel__cap"><b>Riverside Auto Care</b><span>An independent garage. Proves service and MOT booking by telephone, the vehicle confirmed from the DVSA record, and a diary that enforces capacity.</span></span>
+      </a>
+      <a class="reel__item reel__item--wide" href="https://newlife.workcovered.com/" target="_blank" rel="noopener">
+        <img src="assets/demos/newlife-desktop.webp" srcset="assets/demos/newlife-desktop-900.webp 900w, assets/demos/newlife-desktop.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1000" alt="The New Life Teeth demonstration site." loading="lazy" decoding="async">
+        <span class="reel__cap"><b>New Life Teeth</b><span>A multi-location dental practice. Proves natural telephone conversation, appointment handling, callbacks, human transfer and an outbound patient call. The assistant informs and routes; it never advises.</span></span>
+      </a>
     </div>
+    <p class="wrap reel__foot">Demonstrations of representative workflows. No client relationship or commercial result is implied.</p>
   </section>
 
-  <!-- ============================ THE SERVICE ============================ -->
+  <!-- ============================ THE SERVICE AND THE OWNER'S VIEW ============================ -->
   <section class="chapter" id="service" aria-labelledby="service-title">
     <div class="wrap service">
-      <div class="service__intro">
-        <p class="eyebrow">Built around how your business actually works</p>
-        <h2 id="service-title">A managed operational layer, not a box of parts.</h2>
-        <p>Work Covered discovers how your customer journeys should run, designs the joined-up version, builds and tests it, and manages it once it is live. You do not configure modules. You agree the rules and approve the result.</p>
-        <p class="service__boundary">Nothing here replaces professional judgement. The system performs agreed routine actions and brings a person in when a case is unusual, sensitive or valuable.</p>
+      <div class="service__text">
+        <h2 id="service-title">A managed service, not a box of parts.</h2>
+        <p>Work Covered discovers how your customer journeys should run, designs the joined-up version, builds and tests it, and manages it once it is live. The website or digital front door, the telephone and web response, the rules you agree, the connected workflows, the customer records and the owner’s dashboard are designed together, around how your business actually works.</p>
+        <p>You agree the rules and approve the result. You never configure modules or run the underlying systems, and your browser never receives private integration details or unrestricted customer data.</p>
+        <p class="boundary">Nothing replaces professional judgement. The system performs agreed routine actions and brings a person in when a case is unusual, sensitive or valuable.</p>
       </div>
-      <ol class="spec-sheet" aria-label="What the managed service includes">
-        <li><span class="spec-sheet__n">01</span><div><h3>Customer-facing website or digital front door</h3><p>Designed around the moment a customer decides who to call, and connected to what happens next.</p></div></li>
-        <li><span class="spec-sheet__n">02</span><div><h3>AI telephone and web response</h3><p>Inbound and outbound calls answered naturally; website enquiries handled the same careful way.</p></div></li>
-        <li><span class="spec-sheet__n">03</span><div><h3>Agreed business rules</h3><p>Which questions to ask, what can be booked, what must wait for a person. Written down and tested before anything goes live.</p></div></li>
-        <li><span class="spec-sheet__n">04</span><div><h3>Connected operational workflows</h3><p>Bookings, vehicle and DVSA checks, callbacks, confirmations and follow-ups, performed once and in the right order.</p></div></li>
-        <li><span class="spec-sheet__n">05</span><div><h3>Structured customer and interaction records</h3><p>Every call, enquiry and outcome written to the correct customer account, with the history attached.</p></div></li>
-        <li><span class="spec-sheet__n">06</span><div><h3>Secure owner dashboard</h3><p>One login for your business. Activity, outcomes, usage and attention items, with private integration details kept on the server, never in the browser.</p></div></li>
-        <li><span class="spec-sheet__n">07</span><div><h3>Human handover wherever judgement is required</h3><p>Transfers, callbacks and escalations to your team, with the context already gathered.</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ============================ THE OWNER'S VIEW ============================ -->
-  <section class="chapter theme-dark" id="owner" aria-labelledby="owner-title">
-    <div class="wrap owner">
-      <div class="owner__copy">
-        <p class="eyebrow eyebrow--signal">The owner’s view</p>
-        <h2 id="owner-title">See exactly what happened, without asking anyone.</h2>
-        <p>One secure portal, one login, and everything filtered to your business. The dashboard is the plain-language record of what Work Covered did on your behalf.</p>
-        <ul class="owner__list">
-          <li>Customer calls and interactions, with transcripts on request</li>
-          <li>Outcomes: booked, callback arranged, handed to a person</li>
-          <li>Bookings and outstanding callbacks</li>
-          <li>Completed actions and confirmations sent</li>
-          <li>Usage against your included allowance</li>
-          <li>Trends, and anything that needs your attention</li>
-        </ul>
-        <p class="owner__note">Your customer records live in a managed backend that Work Covered operates for you. You never need to run the underlying systems, and the browser never receives private integration credentials or unrestricted customer data.</p>
-      </div>
-
-      <figure class="dash" aria-labelledby="dash-caption">
+      <figure class="dash" id="owner" aria-labelledby="dash-caption">
         <div class="dash__frame">
-          <div class="dash__bar"><span class="dash__tenant">Riverside Auto Centre</span><span class="dash__period">September</span></div>
-          <div class="dash__row dash__row--usage">
-            <div class="dash__usage">
-              <div class="dash__usage-head"><span>Minutes used this month</span><span class="tabular">312 <em>of 500</em></span></div>
-              <div class="gauge" role="img" aria-label="Usage gauge showing 312 of 500 minutes used, with markers at 75 and 90 percent">
-                <i class="gauge__fill" style="--v:62.4%"></i>
-                <i class="gauge__mark" style="--m:75%"><b>75%</b></i>
-                <i class="gauge__mark" style="--m:90%"><b>90%</b></i>
-              </div>
-              <p class="dash__hint">You are told at 75% and 90%. Top-ups are one click when they land.</p>
-            </div>
-            <ul class="dash__counts">
-              <li><b class="tabular">14</b><span>calls today</span></li>
-              <li><b class="tabular">9</b><span>bookings</span></li>
-              <li><b class="tabular">2</b><span>callbacks outstanding</span></li>
-              <li class="is-attention"><b class="tabular">1</b><span>needs your attention</span></li>
-            </ul>
+          <div class="dash__bar"><span>Riverside Auto Centre</span><span>September</span></div>
+          <div class="dash__usage">
+            <div class="dash__usage-head"><span>Minutes used this month</span><span class="tabular">312 <em>of 500</em></span></div>
+            <div class="gauge" role="img" aria-label="Usage gauge: 312 of 500 minutes, with markers at 75 and 90 percent"><i class="gauge__fill" style="--v:62.4%"></i><i class="gauge__mark" style="--m:75%"></i><i class="gauge__mark" style="--m:90%"></i></div>
           </div>
           <table class="dash__calls">
             <caption class="visually-hidden">Recent calls</caption>
-            <thead><tr><th scope="col">Time</th><th scope="col">Length</th><th scope="col">Outcome</th><th scope="col">Summary</th></tr></thead>
+            <thead><tr><th scope="col">Time</th><th scope="col">Outcome</th><th scope="col">Summary</th></tr></thead>
             <tbody>
-              <tr><td class="tabular">16:42</td><td class="tabular">2:10</td><td><span class="pill pill--done">Booked</span></td><td>Service and MOT, Thursday. Vehicle confirmed from the DVSA record.</td></tr>
-              <tr><td class="tabular">15:08</td><td class="tabular">1:35</td><td><span class="pill pill--wait">Callback</span></td><td>Clutch fault. Callback requested for the garage team, this afternoon.</td></tr>
-              <tr><td class="tabular">12:51</td><td class="tabular">0:58</td><td><span class="pill pill--done">Booked</span></td><td>MOT, a week on Friday. Confirmation sent by text.</td></tr>
-              <tr><td class="tabular">09:37</td><td class="tabular">3:02</td><td><span class="pill pill--attn">Attention</span></td><td>Customer disputes a previous invoice. Held for a person; context attached.</td></tr>
+              <tr><td class="tabular">16:42</td><td><span class="pill pill--done">Booked</span></td><td>Service and MOT, Thursday. Vehicle confirmed from the DVSA record.</td></tr>
+              <tr><td class="tabular">15:08</td><td><span class="pill pill--wait">Callback</span></td><td>Clutch fault. Callback requested for the garage team.</td></tr>
+              <tr><td class="tabular">09:37</td><td><span class="pill pill--attn">Attention</span></td><td>Disputed invoice. Held for a person; context attached.</td></tr>
             </tbody>
           </table>
         </div>
-        <figcaption class="dash__caption" id="dash-caption">Owner dashboard, first version as designed. Rendered from the agreed specification with illustrative figures for a fictional garage. The portal is in build; its layout will follow this design.</figcaption>
+        <figcaption id="dash-caption">The owner’s view: calls, outcomes, bookings, callbacks, usage against your allowance and anything that needs you. Shown as designed, with illustrative figures for a fictional garage.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- ============================ HOW AN ENGAGEMENT WORKS ============================ -->
-  <section class="chapter" id="engagement" aria-labelledby="engagement-title">
-    <div class="wrap">
-      <div class="chapter__head">
-        <p class="eyebrow">How an engagement works</p>
-        <h2 id="engagement-title">Start with one journey. Finish with it working.</h2>
-      </div>
-      <ol class="steps-strip">
-        <li><span class="steps-strip__n">1</span><h3>Bring one journey</h3><p>One broken or expensive customer journey. Missed calls between jobs, bookings typed twice, callbacks that never happen.</p></li>
-        <li><span class="steps-strip__n">2</span><h3>We map how it should operate</h3><p>Who calls, what they need, what a good receptionist would ask, what can be booked and what must wait for you.</p></li>
-        <li><span class="steps-strip__n">3</span><h3>We build and test it safely</h3><p>Built against your rules and tested as a customer, as your receptionist and as the owner reading the record.</p></li>
-        <li><span class="steps-strip__n">4</span><h3>Your business approves it</h3><p>You hear the calls, read the records and sign off. Nothing goes live on your line until you have.</p></li>
-        <li><span class="steps-strip__n">5</span><h3>It launches with visibility</h3><p>Monitoring, a clear dashboard and human escape routes from day one. Then we refine it with you.</p></li>
-      </ol>
-    </div>
-  </section>
-
   <!-- ============================ CLOSE ============================ -->
-  <section class="chapter theme-dark close" id="working-session" aria-labelledby="close-title">
+  <section class="close" id="working-session" aria-labelledby="close-title">
     <div class="wrap">
-      <div>
-        <p class="eyebrow eyebrow--signal">A working session</p>
-        <h2 id="close-title">Bring us one customer journey that should work better.</h2>
-        <p>A working session is a practical conversation about what happens now, what should happen, and what it would take. No preparation is needed and there is no obligation.</p>
-        <div class="close__actions">
-          <a class="btn btn--primary" href="contact.html">Book a working session</a>
-          <a class="btn btn--secondary" href="#demonstrations">Try the demonstrations</a>
+      <p class="close__steps"><span>Bring one customer journey</span><span>We map how it should operate</span><span>We build and test it safely</span><span>You approve it</span><span>It launches with visibility and human escape routes</span></p>
+      <div class="close__grid">
+        <div>
+          <h2 id="close-title">Bring us one customer journey that should work better.</h2>
+          <p>A working session is a practical conversation about what happens now, what should happen, and what it would take. No preparation, no obligation.</p>
+          <div class="close__actions">
+            <a class="btn btn--primary" href="contact.html">Book a working session</a>
+            <a class="btn btn--ghost" href="#demonstrations">Try the demonstrations</a>
+          </div>
         </div>
+        <p class="close__promise"><span>Your customers answered.</span><span>Your work covered.</span></p>
       </div>
-      <p class="close__promise"><span>Your customers answered.</span><span>Your work covered.</span></p>
     </div>
   </section>
 
@@ -421,7 +230,7 @@
   <div class="wrap">
     <div>
       <a class="brand" href="/" aria-label="Work Covered — home"><img src="assets/brand/work-covered-logo-dark.svg" alt="Work Covered" width="208" height="35"></a>
-      <p>Bespoke AI customer-operations systems for owner-led UK service businesses. Answered, booked, followed up and recorded, while your team gets on with the work.</p>
+      <p>Bespoke AI customer-operations systems for owner-led UK service businesses.</p>
     </div>
     <div>
       <p class="footer-h">Explore</p>
@@ -429,8 +238,7 @@
         <li><a href="#journey">What Work Covered handles</a></li>
         <li><a href="#demonstrations">Demonstrations</a></li>
         <li><a href="#service">The managed service</a></li>
-        <li><a href="#owner">The owner’s view</a></li>
-        <li><a href="#engagement">How an engagement works</a></li>
+        <li><a href="#working-session">How an engagement works</a></li>
       </ul>
     </div>
     <div>
@@ -449,6 +257,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20260904a" defer></script>
+<script src="assets/js/site.js?v=20260904b" defer></script>
 </body>
 </html>
