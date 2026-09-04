@@ -24,7 +24,7 @@
   <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="stylesheet" href="assets/css/site.css?v=20260904b">
+  <link rel="stylesheet" href="assets/css/site.css?v=20260904c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,7 +63,7 @@
     <div class="wrap hero__band">
       <div class="hero__title">
         <p class="hero__eyebrow">From first contact to finished work.</p>
-        <h1 id="hero-title"><span>You do what you do best.</span> <span class="hero__accent">We keep every customer journey moving.</span></h1>
+        <h1 id="hero-title"><span>You do what you do best.</span> <span>We keep every customer journey <em class="hero__accent">moving</em>.</span></h1>
       </div>
       <div class="hero__aside">
         <p>Work Covered answers, books, follows up and records the outcome — while your team gets on with the work.</p>
@@ -82,27 +82,27 @@
           <figure class="panel" data-i="0" data-pos="0">
             <img class="panel__poster" src="assets/media/hero/cleaning-poster-1280.jpg" srcset="assets/media/hero/cleaning-poster-640.jpg 640w, assets/media/hero/cleaning-poster-1280.jpg 1280w" sizes="(max-width: 720px) 80vw, 620px" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
             <video class="panel__video" muted playsinline preload="none" width="1280" height="720" tabindex="-1"></video>
-            <figcaption><span>Solo cleaning business</span></figcaption>
+            <figcaption><span>North Star Cleaning · owner-operated</span></figcaption>
           </figure>
           <figure class="panel" data-i="1" data-pos="1">
             <img class="panel__poster" src="assets/media/hero/plumbing-poster-1280.jpg" srcset="assets/media/hero/plumbing-poster-640.jpg 640w, assets/media/hero/plumbing-poster-1280.jpg 1280w" sizes="(max-width: 720px) 80vw, 620px" width="1280" height="720" alt="" loading="lazy" decoding="async">
             <video class="panel__video" muted playsinline preload="none" width="1280" height="720" tabindex="-1"></video>
-            <figcaption><span>Plumber, after hours</span></figcaption>
+            <figcaption><span>Cairn &amp; Copper · after-hours plumbing</span></figcaption>
           </figure>
           <figure class="panel" data-i="2" data-pos="2">
             <img class="panel__poster" src="assets/media/hero/electrical-poster-1280.jpg" srcset="assets/media/hero/electrical-poster-640.jpg 640w, assets/media/hero/electrical-poster-1280.jpg 1280w" sizes="(max-width: 720px) 80vw, 620px" width="1280" height="720" alt="" loading="lazy" decoding="async">
             <video class="panel__video" muted playsinline preload="none" width="1280" height="720" tabindex="-1"></video>
-            <figcaption><span>Electrical contractor</span></figcaption>
+            <figcaption><span>Electrical contractor · small commercial</span></figcaption>
           </figure>
           <figure class="panel" data-i="3" data-pos="-2">
             <img class="panel__poster" src="assets/media/hero/garage-poster-1280.jpg" srcset="assets/media/hero/garage-poster-640.jpg 640w, assets/media/hero/garage-poster-1280.jpg 1280w" sizes="(max-width: 720px) 80vw, 620px" width="1280" height="720" alt="" loading="lazy" decoding="async">
             <video class="panel__video" muted playsinline preload="none" width="1280" height="720" tabindex="-1"></video>
-            <figcaption><span>Independent garage</span></figcaption>
+            <figcaption><span>Riverside Auto Centre · independent garage</span></figcaption>
           </figure>
           <figure class="panel" data-i="4" data-pos="-1">
             <img class="panel__poster" src="assets/media/hero/dental-poster-1280.jpg" srcset="assets/media/hero/dental-poster-640.jpg 640w, assets/media/hero/dental-poster-1280.jpg 1280w" sizes="(max-width: 720px) 80vw, 620px" width="1280" height="720" alt="" loading="lazy" decoding="async">
             <video class="panel__video" muted playsinline preload="none" width="1280" height="720" tabindex="-1"></video>
-            <figcaption><span>Dental practice</span></figcaption>
+            <figcaption><span>New Life Teeth · dental practice</span></figcaption>
           </figure>
           <div class="ring__final" id="ring-final"><p>Your customers answered.<br>Your work covered.</p></div>
         </div>
@@ -117,9 +117,12 @@
 
       <div class="signal" aria-hidden="true"><i></i></div>
 
-      <div class="flow" id="flow" aria-hidden="true"></div>
+      <div class="journey" aria-hidden="true">
+        <p class="journey__anchor" id="flow-anchor"><i></i><span>Work Covered handling · North Star Cleaning enquiry</span></p>
+        <div class="flow" id="flow"></div>
+      </div>
     </div>
-    <p class="hero__note"><span class="ai-label">Film: AI-generated imagery</span></p>
+    <p class="wrap hero__caption">Film: AI-generated imagery. Calls, details and outcomes are rendered on the page, not in the footage.</p>
   </section>
 
   <!-- ============================ THE WAIT ============================ -->
@@ -257,6 +260,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20260904b" defer></script>
+<script src="assets/js/site.js?v=20260904c" defer></script>
 </body>
 </html>

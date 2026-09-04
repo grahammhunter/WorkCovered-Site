@@ -22,31 +22,31 @@
   /* ---------------- Hero ring ----------------
      Five scenes in a deliberate order: a solo owner, two trades, a workshop, a practice. */
   var SCENES = [
-    { id: 'cleaning', label: 'Solo cleaning business', channel: 'web',
+    { id: 'cleaning', label: 'North Star Cleaning, owner-operated', handling: 'North Star Cleaning enquiry', channel: 'web',
       call: 'Website quote enquiry received', answered: 'Answered from the enquiry form',
       details: ['Property and service details captured', 'Availability checked'],
       action: 'Offering the next suitable visit',
       outcomes: ['Quote visit arranged — Tuesday, 9:30am'],
       record: 'Quote visit arranged' },
-    { id: 'plumbing', label: 'Plumber, after hours', channel: 'phone',
+    { id: 'plumbing', label: 'Cairn and Copper, after-hours plumbing', handling: 'Cairn & Copper emergency call', channel: 'phone',
       call: 'Emergency call received', answered: 'Answered after hours',
       details: ['Location and urgency confirmed'],
       action: 'Applying the emergency rule',
       outcomes: ['Emergency leak qualified', 'Engineer callback arranged'],
       record: 'Engineer callback arranged' },
-    { id: 'electrical', label: 'Electrical contractor', channel: 'phone',
+    { id: 'electrical', label: 'Electrical contractor, small commercial', handling: 'electrical contractor enquiry', channel: 'phone',
       call: 'Electrical enquiry received', answered: 'Answered while on site',
       details: ['Fault and location captured', 'Availability checked'],
       action: 'Offering the next suitable visit',
       outcomes: ['Site visit booked — Friday, 10:00am'],
       record: 'Site visit booked' },
-    { id: 'garage', label: 'Independent garage', channel: 'phone',
+    { id: 'garage', label: 'Riverside Auto Centre, independent garage', handling: 'Riverside Auto Centre call', channel: 'phone',
       call: 'Garage enquiry answered', answered: 'Answered while the workshop is busy',
       details: ['Vehicle registration confirmed'],
       action: 'Checking the DVSA record',
       outcomes: ['DVSA record checked', 'Service and MOT booked'],
       record: 'Service and MOT booked' },
-    { id: 'dental', label: 'Dental practice', channel: 'phone',
+    { id: 'dental', label: 'New Life Teeth, dental practice', handling: 'New Life Teeth patient call', channel: 'phone',
       call: 'Patient call answered', answered: 'Answered in the practice’s own tone',
       details: ['Patient identified'],
       action: 'Checking hygienist availability',
@@ -70,6 +70,8 @@
       var nextBtn = document.getElementById('ring-next');
       var toggleBtn = document.getElementById('ring-toggle');
       var live = document.getElementById('ring-live');
+      var anchor = document.getElementById('flow-anchor');
+      var setAnchor = function (text) { if (anchor) anchor.lastElementChild.textContent = text; };
 
       var small = window.matchMedia('(max-width: 720px)').matches;
       var useVideo = !small && !reduceMotion && !saveData;
@@ -115,7 +117,7 @@
       var beatsFor = function (i) {
         var s = SCENES[i];
         var list = [
-          { t: 0, fn: function () { ring.setAttribute('data-state', 'ring'); clearFlow(); callBubble = bubble('call', s.call, s); callBubble.setAttribute('data-state', 'ringing'); } },
+          { t: 0, fn: function () { ring.setAttribute('data-state', 'ring'); clearFlow(); setAnchor('Work Covered handling · ' + s.handling); callBubble = bubble('call', s.call, s); callBubble.setAttribute('data-state', 'ringing'); } },
           { t: BEATS.answered, fn: function () { ring.setAttribute('data-state', 'live'); if (callBubble) { callBubble.setAttribute('data-state', 'talking'); callBubble.querySelector('.bubble__text').textContent = s.answered; } } },
           { t: BEATS.preload, fn: function () { preload((i + 1) % N); } },
           { t: BEATS.d1, fn: function () { bubble('detail', s.details[0], s); } }
@@ -128,7 +130,7 @@
       };
       var finalBeats = function () {
         return [
-          { t: 0, fn: function () { ring.setAttribute('data-state', 'done'); clearFlow(); flow.classList.add('is-collect');
+          { t: 0, fn: function () { ring.setAttribute('data-state', 'done'); clearFlow(); setAnchor('Work Covered · five journeys handled'); flow.classList.add('is-collect');
               SCENES.forEach(function (s, k) { var el = bubble('record', s.record, s); el.style.transitionDelay = (k * 110) + 'ms'; }); } },
           { t: 1300, fn: function () { finalEl.classList.add('is-on'); } }
         ];
@@ -163,6 +165,7 @@
         ring.setAttribute('data-state', 'done');
         var s = SCENES[i];
         clearFlow();
+        setAnchor('Work Covered handling · ' + s.handling);
         var c = bubble('call', s.call, s); c.setAttribute('data-state', 'done');
         s.details.forEach(function (d) { bubble('detail', d, s); });
         s.outcomes.forEach(function (o) { settle(bubble('outcome', o, s)); });
